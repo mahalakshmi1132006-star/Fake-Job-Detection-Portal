@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JobShield AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+
+        🛡️ JobShield AI
+
+    </div>
+
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#">Verify Job</a>
+
+        <a href="#">Report Scam</a>
+
+        <a href="#">Dashboard</a>
+
+        <a href="#">About</a>
+
+    </nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+
+            Protect Students From Fake Job Offers
+
+        </h1>
+
+        <p>
+
+            Detect suspicious job offers, verify recruiter emails,
+            check company websites and calculate scam risk.
+
+        </p>
+
+        <button onclick="scrollToVerify()">
+
+            Verify Now
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= VERIFY SECTION ================= -->
+
+<section class="verify" id="verify">
+
+<h2>
+
+Verify Job Offer
+
+</h2>
+
+<div class="card">
+
+<label>
+
+Company Name
+
+</label>
+
+<input
+type="text"
+id="company"
+placeholder="Example: Infosys">
+
+<label>
+
+Company Website
+
+</label>
+
+<input
+type="text"
+id="website"
+placeholder="https://company.com">
+
+<label>
+
+Recruiter Email
+
+</label>
+
+<input
+type="email"
+id="email"
+placeholder="hr@company.com">
+
+<label>
+
+Salary Offered (₹)
+
+</label>
+
+<input
+type="number"
+id="salary"
+placeholder="500000">
+
+<label>
+
+Interview Mode
+
+</label>
+
+<select id="interview">
+
+<option>Video Call</option>
+
+<option>Office Visit</option>
+
+<option>Phone Call</option>
+
+<option>WhatsApp</option>
+
+<option>Telegram</option>
+
+</select>
+
+<button onclick="verifyJob()">
+
+Check Risk
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= SCAM CHECKLIST ================= -->
+
+<section class="checklist">
+
+<h2>
+
+Scam Checklist
+
+</h2>
+
+<div class="card">
+
+<label>
+
+<input
+type="checkbox"
+id="money">
+
+Company asked money
+
+</label>
+
+<label>
+
+<input
+type="checkbox"
+id="aadhaar">
+
+Asked Aadhaar before interview
+
+</label>
+
+<label>
+
+<input
+type="checkbox"
+id="pan">
+
+Asked PAN Card
+
+</label>
+
+<label>
+
+<input
+type="checkbox"
+id="offer">
+
+Guaranteed Job Offer
+
+</label>
+
+<label>
+
+<input
+type="checkbox"
+id="training">
+
+Mandatory Paid Training
+
+</label>
+
+<label>
+
+<input
+type="checkbox"
+id="urgent">
+
+Immediate Joining Without Interview
+
+</label>
+
+</div>
+
+</section>
+
+<!-- ================= RESULT ================= -->
+
+<section>
+
+<div class="card">
+
+<h2>
+
+Risk Analysis
+
+</h2>
+
+<div id="riskScore">
+
+0%
+
+</div>
+
+<div id="riskMessage">
+
+No analysis yet.
+
+</div>
+
+</div>
+
+</section>
+  <!-- ================= DASHBOARD ================= -->
+
+<section class="dashboard">
+
+    <h2>📊 Dashboard</h2>
+
+    <div class="dashboard-container">
+
+        <div class="dashboard-card">
+
+            <h3 id="checkedJobs">0</h3>
+
+            <p>Jobs Verified</p>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3 id="safeJobs">0</h3>
+
+            <p>Safe Jobs</p>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3 id="scamJobs">0</h3>
+
+            <p>Suspicious Jobs</p>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3 id="reports">0</h3>
+
+            <p>Community Reports</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SAFETY TIPS ================= -->
+
+<section class="tips">
+
+    <h2>🛡 Safety Tips</h2>
+
+    <div class="card">
+
+        <ul>
+
+            <li>✅ Never pay money to get a job.</li>
+
+            <li>✅ Verify recruiter email domain.</li>
+
+            <li>✅ Check the official company website.</li>
+
+            <li>✅ Avoid interviews only through WhatsApp or Telegram.</li>
+
+            <li>✅ Do not share Aadhaar or PAN before verification.</li>
+
+            <li>✅ Research the company before accepting an offer.</li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- ================= COMMUNITY REPORT ================= -->
+
+<section class="community">
+
+    <h2>🚨 Community Scam Reports</h2>
+
+    <div class="card">
+
+        <table>
+
+            <tr>
+
+                <th>Company</th>
+
+                <th>Reason</th>
+
+                <th>Status</th>
+
+            </tr>
+
+            <tr>
+
+                <td>ABC Technologies</td>
+
+                <td>Asked ₹3000 Registration Fee</td>
+
+                <td>⚠ Reported</td>
+
+            </tr>
+
+            <tr>
+
+                <td>XYZ Solutions</td>
+
+                <td>Fake Offer Letter</td>
+
+                <td>⚠ Reported</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Demo Company</td>
+
+                <td>WhatsApp Interview Only</td>
+
+                <td>⚠ Reported</td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact">
+
+    <h2>📩 Contact Us</h2>
+
+    <div class="card">
+
+        <input
+        type="text"
+        placeholder="Your Name">
+
+        <input
+        type="email"
+        placeholder="Your Email">
+
+        <textarea
+        placeholder="Your Message"
+        rows="5"></textarea>
+
+        <button>
+
+            Send Message
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h3>
+
+        🛡 JobShield AI
+
+    </h3>
+
+    <p>
+
+        Helping students identify suspicious job offers.
+
+    </p>
+
+    <p>
+
+        Educational Purpose Only
+
+    </p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
